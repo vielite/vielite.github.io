@@ -1,0 +1,47 @@
+---
+import Container from '@/components/Container.astro'
+import GliderQueryCard from '@/components/GliderQueryCard.astro'
+import Link from '@/components/Link.astro'
+import PageHead from '@/components/PageHead.astro'
+import Layout from '@/layouts/Layout.astro'
+import { GLIDER_QUERIES } from '@/lib/glider-queries'
+---
+
+<Layout
+  title="| Glider Queries"
+  description="Approved glider queries and cover art."
+>
+  <PageHead slot="head" title="Glider Queries" />
+  <Container class="flex flex-col gap-y-6">
+    <section class="space-y-3">
+      <h1 class="text-3xl font-bold">Glider queries</h1>
+      <p class="text-muted-foreground text-sm">
+        Approved query covers for now. Description, links, and outcomes can be
+        filled in later.
+      </p>
+    </section>
+
+    <section class="grid gap-4 md:grid-cols-2">
+      {
+        GLIDER_QUERIES.map((query) => (
+          <GliderQueryCard
+            title={query.title}
+            image={query.image}
+            tags={query.tags}
+            description={query.description}
+            link={query.link}
+          />
+        ))
+      }
+    </section>
+
+    <div>
+      <Link
+        href="/"
+        class="text-muted-foreground hover:text-foreground text-sm"
+      >
+        Back home
+      </Link>
+    </div>
+  </Container>
+</Layout>

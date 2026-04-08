@@ -1,0 +1,64 @@
+---
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent } from '@/components/ui/card'
+import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
+
+interface Props {
+  title: string
+  image: ImageMetadata
+  tags?: string[]
+  description?: string
+  link?: string
+}
+
+const { title, image, tags = [], description, link } = Astro.props
+---
+
+<Card className="border-border/70 bg-card/80 overflow-hidden py-0">
+  <Image
+    src={image}
+    alt={title}
+    width={980}
+    height={486}
+    class="w-full object-cover"
+    loading="lazy"
+  />
+  <CardContent className="p-4">
+    {
+      link ? (
+        <a
+          href={link}
+          target="_blank"
+          rel="noreferrer"
+          class="text-foreground hover:text-primary text-sm leading-relaxed font-medium transition-colors"
+        >
+          {title}
+        </a>
+      ) : (
+        <p class="text-foreground text-sm leading-relaxed font-medium">
+          {title}
+        </p>
+      )
+    }
+    {
+      description && (
+        <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
+          {description}
+        </p>
+      )
+    }
+    {
+      tags.length > 0 && (
+        <div class="mt-3 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <Badge variant="secondary" className="flex items-center gap-x-1">
+              <Icon name="lucide:hash" class="size-3" />
+              {tag}
+            </Badge>
+          ))}
+        </div>
+      )
+    }
+  </CardContent>
+</Card>

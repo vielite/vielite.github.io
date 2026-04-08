@@ -1,0 +1,132 @@
+---
+import AvatarComponent from '@/components/ui/avatar'
+import { Badge } from '@/components/ui/badge'
+import { Separator } from '@/components/ui/separator'
+import { parseAuthors } from '@/lib/data-utils'
+import { formatDate, readingTime } from '@/lib/utils'
+import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import Link from './Link.astro'
+
+interface Props {
+  entry: CollectionEntry<'blog'>
+}
+
+const { entry } = Astro.props
+const authors = await parseAuthors(entry.data.authors ?? [])
+const formattedDate = formatDate(entry.data.date)
+const readTime = readingTime(entry.body!)
+
+// front-matter image (or add your own fallback logic)
+const thumbnailSrc = entry.data.image
+const cardHasThumb = !!thumbnailSrc
+
+// sizing tokens
+const THUMB_MOBILE = 'w-20 h-20' // 5 rem
+const THUMB_DESKTOP = 'sm:w-24 sm:h-24' // 6 rem
+const CARD_MINH = 'min-h-28 sm:min-h-32'
+const TEXT_PADDING = 'pl-28 sm:pl-32'
+---
+
+<div
+  class={`hover:bg-secondary/50 relative rounded-xl border p-4
+          transition-colors duration-300 ease-in-out
+          ${cardHasThumb ? CARD_MINH : ''}`}
+>
+  {
+    cardHasThumb && (
+      <div
+        class={`absolute top-4 left-4 overflow-hidden rounded-md ${THUMB_MOBILE} ${THUMB_DESKTOP} shrink-0`}
+      >
+        <Image
+          src={thumbnailSrc}
+          alt={entry.data.title}
+          width={400}
+          height={400}
+          loading="lazy"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    )
+  }
+
+  <div
+    class={`flex flex-col gap-4 transition-colors duration-300 ease-in-out
+            ${cardHasThumb ? TEXT_PADDING : ''}`}
+  >
+    <div class="grid grow gap-y-1 sm:grid-cols-[1fr_auto] sm:gap-x-6">
+      <h3 class="text-lg leading-tight font-medium">
+        <Link
+          href={`/${entry.collection}/${entry.id}`}
+          class="hover:text-primary"
+        >
+          {entry.data.title}
+        </Link>
+      </h3>
+
+      <div
+        class="text-muted-foreground flex flex-wrap items-center gap-x-2 text-xs sm:justify-end sm:whitespace-nowrap"
+      >
+        {
+          authors.length > 0 && (
+            <>
+              {authors.map((author) => (
+                <div class="flex items-center gap-x-1.5">
+                  <AvatarComponent
+                    client:load
+                    src={author.avatar}
+                    alt={author.name}
+                    fallback={author.name[0]}
+                    className="size-5 rounded-full"
+                  />
+                  <span>{author.name}</span>
+                </div>
+              ))}
+              <Separator orientation="vertical" className="h-4!" />
+            </>
+          )
+        }
+        <span>{formattedDate}</span>
+        <Separator orientation="vertical" className="h-4!" />
+        <span>{readTime}</span>
+      </div>
+
+      <div>
+        <p class="text-muted-foreground text-sm">
+          <Link
+            href={`/${entry.collection}/${entry.id}`}
+            class="hover:text-foreground"
+          >
+            {entry.data.description}
+          </Link>
+        </p>
+        {
+          entry.data.reportUrl && (
+            <Link
+              href={entry.data.reportUrl}
+              external
+              class="text-foreground mt-2 inline-flex items-center gap-1.5 text-sm hover:underline"
+            >
+              <Icon name="lucide:external-link" class="size-3.5" />
+              {entry.data.reportLabel || 'Reference'}
+            </Link>
+          )
+        }
+      </div>
+
+      {
+        entry.data.tags && (
+          <div class="flex flex-wrap justify-end gap-2 sm:gap-1">
+            {entry.data.tags.map((tag) => (
+              <Badge variant="secondary" className="flex items-center gap-x-1">
+                <Icon name="lucide:hash" class="size-3" />
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</div>

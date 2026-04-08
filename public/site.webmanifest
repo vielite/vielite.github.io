@@ -1,0 +1,14 @@
+{
+  "name": "vielite's blog",
+  "short_name": "vielite",
+  "icons": [
+    {
+      "src": "/static/vielite-avatar.png?v=2",
+      "sizes": "400x400",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

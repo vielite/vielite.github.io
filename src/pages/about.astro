@@ -1,0 +1,41 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import Container from '@/components/Container.astro'
+import Link from '@/components/Link.astro'
+import PageHead from '@/components/PageHead.astro'
+import { SITE } from '@/consts'
+import Layout from '@/layouts/Layout.astro'
+import { Image } from 'astro:assets'
+import avatar from '../../public/static/vielite-avatar.jpg'
+---
+
+<Layout title="| About" description={SITE.description}>
+  <PageHead slot="head" title="About" />
+  <Container class="flex flex-col gap-y-6">
+    <Breadcrumbs items={[{ label: 'About', icon: 'lucide:info' }]} />
+
+    <section>
+      <div class="min-w-full">
+        <h1 class="mb-4 text-3xl font-bold">
+          <Image
+            src={avatar}
+            alt="vielite"
+            class="float-left mr-4 size-12 rounded-sm"
+          />
+          About Me
+        </h1>
+        <p class="prose prose-neutral dark:prose-invert mb-8">
+          I&apos;m <b>vi</b>, a security researcher and bug hunter interested in
+          blockchain security, systems, and CTFs.
+        </p>
+        <div class="flex flex-wrap gap-4 text-sm">
+          <Link href="https://github.com/vielite" external underline>
+            GitHub
+          </Link>
+          <Link href="https://x.com/_vielite_" external underline> X </Link>
+          <Link href="/vielite-resume.pdf" external underline> Resume </Link>
+        </div>
+      </div>
+    </section>
+  </Container>
+</Layout>
