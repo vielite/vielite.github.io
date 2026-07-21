@@ -1,0 +1,556 @@
+---
+import PageHead from '@/components/PageHead.astro'
+import Layout from '@/layouts/Layout.astro'
+
+const profile =
+  'Blockchain and systems security researcher specializing in adversarial analysis of smart contracts, distributed systems, and security tooling. Combines static analysis, coverage-guided fuzzing, reverse engineering, and exploit development to turn complex protocol failures into reproducible, high-impact findings. Current work explores AI-assisted formal verification, pairing LLM-guided specification synthesis with SMT-based invariant checking to scale security analysis.'
+---
+
+<Layout
+  title="Resume"
+  description="Resume of Amos Dominion, a blockchain and systems security researcher focused on vulnerability research and AI-assisted formal verification."
+  isWide
+>
+  <PageHead
+    slot="head"
+    title="Resume — Amos Dominion"
+    description="Resume of Amos Dominion, a blockchain and systems security researcher focused on vulnerability research and AI-assisted formal verification."
+  />
+
+  <div class="resume-shell">
+    <div class="resume-toolbar" aria-label="Resume actions">
+      <p>
+        Blockchain security, vulnerability research, and AI-assisted formal
+        verification.
+      </p>
+      <div>
+        <button type="button" data-print-resume>Print / save PDF</button>
+        <a href="/vielite-resume.pdf" download>Download PDF</a>
+      </div>
+    </div>
+
+    <article class="resume-document" aria-labelledby="resume-name">
+      <header class="resume-header">
+        <h1 id="resume-name">Amos Dominion</h1>
+        <div class="contact-line" aria-label="Contact details">
+          <a href="https://vielite.github.io/">vielite.github.io</a>
+          <span aria-hidden="true">|</span>
+          <a href="mailto:Amosvi247@gmail.com">Amosvi247@gmail.com</a>
+          <span aria-hidden="true">|</span>
+          <a href="https://github.com/vielite">github.com/vielite</a>
+          <span aria-hidden="true">|</span>
+          <a href="https://x.com/_vielite_">x.com/_vielite_</a>
+        </div>
+      </header>
+
+      <section class="resume-section profile-section">
+        <h2>Profile</h2>
+        <p>{profile}</p>
+      </section>
+
+      <section class="resume-section">
+        <h2>Education</h2>
+        <div class="entry compact-entry">
+          <div class="entry-heading">
+            <h3>University of Delta</h3>
+          </div>
+          <p class="entry-subtitle">
+            Bachelor&apos;s Degree in Cyber Security, CGPA: 4.43
+          </p>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <div class="entry">
+          <div class="entry-heading">
+            <h3>Independent Security Researcher</h3>
+            <p>2022 – Present</p>
+          </div>
+          <p class="entry-subtitle">
+            Immunefi, HackenProof, Remedy, and Code4rena
+          </p>
+          <ul>
+            <li>
+              Discovered and responsibly reported <strong
+                >100+ valid vulnerabilities</strong
+              > across major audit and bounty platforms, earning <strong
+                >$10K+</strong
+              > through accepted findings and competitions.
+            </li>
+            <li>
+              Identified <strong>10+ valid vulnerabilities</strong> in the $500K
+              Monad Code4rena contest with keccack_crew, using agentic vulnerability-hunting
+              workflows and coverage-guided fuzzing with
+              <strong>cargo-fuzz</strong> to analyze the Rust codebase at scale.
+            </li>
+            <li>
+              Ranked <strong>top 3 in the Glider Security Contest</strong> by engineering
+              offensive Python queries that surface live, high-severity EVM smart-contract
+              candidates.
+            </li>
+          </ul>
+        </div>
+        <div class="entry experience-entry">
+          <div class="entry-heading">
+            <h3>Penetration Tester &amp; Security Analyst</h3>
+          </div>
+          <p class="entry-subtitle">University cybersecurity research team</p>
+          <ul>
+            <li>
+              Collaborated with professors and a leading university research
+              team to design and deploy hands-on penetration-testing labs.
+            </li>
+            <li>
+              Performed authorized, real-world penetration tests against live
+              systems and translated findings into practical remediation
+              guidance.
+            </li>
+            <li>
+              Delivered applied lectures and trained security personnel,
+              including police officers, in digital forensics and penetration
+              testing methodology.
+            </li>
+          </ul>
+        </div>
+        <div class="entry experience-entry">
+          <div class="entry-heading">
+            <h3>Reverse Engineering &amp; Competitive Security</h3>
+          </div>
+          <ul>
+            <li>
+              Reverse engineer x86/x86-64 binaries, Solana SBF bytecode, and EVM
+              bytecode using GDB, Ghidra, and Binary Ninja; competed in
+              <strong>200+ CTFs</strong> with
+              <strong>50+ top-ten finishes</strong>.
+            </li>
+            <li>
+              Led teams to national and international finals, including CYSEC,
+              SECCON, and Black Hat, under production-like time constraints.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Selected Projects &amp; Open Source</h2>
+        <div class="entry project-entry">
+          <div class="entry-heading">
+            <h3>
+              <a href="https://github.com/vielite/z3ro-spec">z3ro-spec</a>
+            </h3>
+            <p>Python · Z3</p>
+          </div>
+          <p>
+            Developing an agentic CLI for automated EVM formal verification and
+            on-chain vulnerability research, with an emphasis on AI-guided
+            specification and invariant generation.
+          </p>
+        </div>
+        <div class="entry project-entry">
+          <div class="entry-heading">
+            <h3>
+              <a href="https://github.com/vielite/faultyVendingMachine"
+                >TheFaultyVendingMachine</a
+              >
+            </h3>
+            <p>Static Analysis</p>
+          </div>
+          <p>
+            Building vulnerability-detection passes for Solana programs and EVM
+            smart contracts.
+          </p>
+        </div>
+        <div class="entry project-entry">
+          <div class="entry-heading">
+            <h3>
+              <a href="https://github.com/Picodes/4naly3er">4naly3er</a>
+            </h3>
+            <p>TypeScript</p>
+          </div>
+          <p>
+            Contributed vulnerability-detection passes to an open-source
+            smart-contract analyzer used across 100+ protocol reviews.
+          </p>
+        </div>
+        <div class="entry project-entry">
+          <div class="entry-heading">
+            <h3>Hound</h3>
+            <p>Agentic Security Research</p>
+          </div>
+          <p>
+            Extended the open-source security agent with a custom workflow for
+            large-scale Rust vulnerability hunting during the Monad audit
+            competition.
+          </p>
+        </div>
+        <div class="entry project-entry">
+          <div class="entry-heading">
+            <h3>
+              <a
+                href="https://github.com/nicolasgarcia214/damn-vulnerable-defi-foundry"
+                >Damn Vulnerable DeFi — Foundry</a
+              >
+            </h3>
+            <p>Solidity · Foundry</p>
+          </div>
+          <p>
+            Contributed Foundry-based material to an open-source smart-contract
+            security challenge suite.
+          </p>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Achievements</h2>
+        <div class="achievement-lines">
+          <p>
+            <strong>Top 3, Glider Security Contest</strong> (2025)
+            <span class="achievement-separator">•</span> Ranked
+            <strong>#8 globally on CTFtime</strong> (2025)
+          </p>
+          <p>
+            1st at Backdoor CTF and L3ak CTF (2025)
+            <span class="achievement-separator">•</span> 2nd at DaVinci Code CTF
+            (2022) <span class="achievement-separator">•</span> 3rd at K!nd4susCTF
+            (2025)
+          </p>
+          <p>
+            Finalist, Black Hat MEA (2023)
+            <span class="achievement-separator">•</span> Finalist, CYSEC as university
+            team captain (2022)
+            <span class="achievement-separator">•</span> Finalist, SAS CTF (2025)
+          </p>
+        </div>
+      </section>
+
+      <section class="resume-section skills-section">
+        <h2>Skills</h2>
+        <p>
+          <strong>Languages:</strong> Solidity, Rust, Python, TypeScript, C, x86/x86-64
+          Assembly
+        </p>
+        <p>
+          <strong>Security &amp; formal methods:</strong> Smart-contract and DLT
+          auditing, AI-assisted formal verification, static analysis, fuzzing, reverse
+          engineering, exploit development
+        </p>
+        <p>
+          <strong>Tools:</strong> Z3, Lean 4, Certora Prover/CVL, Foundry, Glider,
+          Hound, Ghidra, GDB, Binary Ninja, Slither, cargo-fuzz, AFL++
+        </p>
+      </section>
+    </article>
+  </div>
+</Layout>
+
+<script>
+  document
+    .querySelector('[data-print-resume]')
+    ?.addEventListener('click', () => window.print())
+</script>
+
+<style>
+  .resume-shell {
+    padding: 0.5rem 1rem 2rem;
+  }
+
+  .resume-toolbar {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin: 0 auto 1.25rem;
+    max-width: 210mm;
+  }
+
+  .resume-toolbar p {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .resume-toolbar > div {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+  }
+
+  .resume-toolbar a,
+  .resume-toolbar button {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    color: var(--foreground);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1;
+    padding: 0.65rem 0.8rem;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .resume-toolbar a:hover,
+  .resume-toolbar button:hover {
+    background: var(--accent);
+    border-color: var(--muted-foreground);
+  }
+
+  .resume-document {
+    background: #fff;
+    box-shadow: 0 18px 60px rgb(0 0 0 / 0.14);
+    box-sizing: border-box;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.25pt;
+    line-height: 1.26;
+    margin: 0 auto;
+    max-width: 210mm;
+    min-height: 297mm;
+    padding: 12mm 13mm 10mm;
+  }
+
+  .resume-document a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 0.045em;
+    text-underline-offset: 0.1em;
+  }
+
+  .resume-header {
+    margin-bottom: 0.7rem;
+  }
+
+  .resume-header h1 {
+    font-size: 25pt;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin: 0 0 0.36rem;
+  }
+
+  .contact-line {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.14rem 0.34rem;
+  }
+
+  .resume-section {
+    margin-top: 0.55rem;
+  }
+
+  .resume-section h2 {
+    border-bottom: 0.8px solid #222;
+    font-size: 11pt;
+    font-variant: small-caps;
+    font-weight: 500;
+    letter-spacing: 0.035em;
+    line-height: 1.05;
+    margin: 0 0 0.42rem;
+    padding-bottom: 0.14rem;
+  }
+
+  .profile-section p {
+    margin: 0 0.12rem;
+  }
+
+  .entry {
+    margin: 0 0 0.48rem 0.85rem;
+  }
+
+  .compact-entry {
+    margin-bottom: 0.2rem;
+  }
+
+  .entry-heading {
+    align-items: baseline;
+    display: flex;
+    gap: 0.65rem;
+    justify-content: space-between;
+  }
+
+  .entry-heading h3,
+  .entry-heading p,
+  .entry-subtitle,
+  .project-entry > p {
+    margin: 0;
+  }
+
+  .entry-heading h3 {
+    font-size: inherit;
+    font-weight: 700;
+  }
+
+  .entry-heading > p {
+    flex-shrink: 0;
+  }
+
+  .entry-subtitle {
+    font-style: italic;
+    margin-top: 0.08rem;
+  }
+
+  .resume-document ul {
+    list-style-type: disc;
+    margin: 0.28rem 0 0.04rem 1.85rem;
+    padding: 0;
+  }
+
+  .resume-document li {
+    margin: 0.12rem 0;
+    padding-left: 0.12rem;
+  }
+
+  .project-entry {
+    margin-bottom: 0.36rem;
+  }
+
+  .experience-entry {
+    margin-top: 0.48rem;
+  }
+
+  .project-entry > p {
+    margin-top: 0.08rem;
+  }
+
+  .achievement-lines {
+    margin-left: 0.85rem;
+  }
+
+  .achievement-lines p {
+    margin: 0.12rem 0;
+  }
+
+  .achievement-separator {
+    font-size: 1.08em;
+    font-weight: 900;
+    margin-inline: 0.28rem;
+  }
+
+  .skills-section p {
+    margin: 0.16rem 0 0 0.85rem;
+  }
+
+  @media (max-width: 700px) {
+    .resume-shell {
+      padding-inline: 0;
+    }
+
+    .resume-toolbar {
+      align-items: flex-start;
+      flex-direction: column;
+      padding-inline: 0.25rem;
+    }
+
+    .resume-document {
+      font-size: 9.4pt;
+      min-height: auto;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .contact-line {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .contact-line span {
+      display: none;
+    }
+
+    .entry-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  @media print {
+    @page {
+      margin: 0;
+      size: A4;
+    }
+
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    :global(body > div > header),
+    :global(body > div > footer),
+    .resume-toolbar {
+      display: none !important;
+    }
+
+    :global(body > div),
+    :global(main),
+    :global(main > div),
+    .resume-shell {
+      display: block !important;
+      margin: 0 !important;
+      max-width: none !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+    }
+
+    .resume-document {
+      box-shadow: none;
+      font-size: 9.5pt;
+      height: 297mm;
+      line-height: 1.2;
+      margin: 0;
+      max-width: none;
+      min-height: 0;
+      overflow: hidden;
+      padding: 9.5mm 12.5mm 7mm;
+      width: 210mm;
+    }
+
+    .resume-header {
+      margin-bottom: 0.45rem;
+    }
+
+    .resume-header h1 {
+      font-size: 23.5pt;
+      margin-bottom: 0.28rem;
+    }
+
+    .resume-section {
+      break-inside: avoid;
+      margin-top: 0.36rem;
+    }
+
+    .resume-section h2 {
+      font-size: 10.3pt;
+      margin-bottom: 0.25rem;
+      padding-bottom: 0.1rem;
+    }
+
+    .entry {
+      margin-bottom: 0.26rem;
+    }
+
+    .resume-document ul {
+      margin-top: 0.13rem;
+    }
+
+    .resume-document li {
+      margin: 0.05rem 0;
+    }
+
+    .project-entry {
+      margin-bottom: 0.18rem;
+    }
+
+    .experience-entry {
+      margin-top: 0.28rem;
+    }
+
+    .skills-section p {
+      margin-top: 0.06rem;
+    }
+  }
+</style>

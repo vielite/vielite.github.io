@@ -12,6 +12,7 @@ export const SITE: Site = {
 
 export const NAV_LINKS: SocialLink[] = [
   { href: '/blog', label: 'blog' },
+  { href: '/resume', label: 'resume' },
   { href: '/about', label: 'about' },
   { href: '/tags', label: 'tags' },
 ]
