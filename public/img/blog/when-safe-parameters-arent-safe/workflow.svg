@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" role="img" aria-label="From a two-line query to proofs about live markets" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="760" height="272" rx="12" fill="#282c34"/>
+  <defs>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#7f848e"/>
+    </marker>
+  </defs>
+  <text x="24" y="32" font-size="15" font-weight="600" fill="#e6e6e6">From a two-line query to proofs about live markets</text>
+  <g fill="none" stroke="#7f848e" stroke-width="1.25">
+    <path d="M240 92H272" marker-end="url(#wf-arrow)"/>
+    <path d="M488 92H520" marker-end="url(#wf-arrow)"/>
+    <path d="M628 128V152H132V176" marker-end="url(#wf-arrow)"/>
+    <path d="M240 212H272" marker-end="url(#wf-arrow)"/>
+  </g>
+  <g>
+    <rect x="24" y="56" width="216" height="72" rx="8" fill="none" stroke="#7f848e" stroke-width="1.25"/>
+    <text x="40" y="80" font-weight="600" fill="#e6e6e6">1 · Glider query</text>
+    <text x="40" y="100" font-size="11.5" fill="#abb2bf">liquidate(borrower, amount)</text>
+    <text x="40" y="116" font-size="11.5" fill="#abb2bf">surfaces a lending Market.sol</text>
+  </g>
+  <g>
+    <rect x="272" y="56" width="216" height="72" rx="8" fill="none" stroke="#7f848e" stroke-width="1.25"/>
+    <text x="288" y="80" font-weight="600" fill="#e6e6e6">2 · Certora spec</text>
+    <text x="288" y="100" font-size="11.5" fill="#abb2bf">invariant cf·(B+inc+fee) &lt; B²</text>
+    <text x="288" y="116" font-size="11.5" fill="#abb2bf">counterexamples on 3 setters</text>
+  </g>
+  <g>
+    <rect x="520" y="56" width="216" height="72" rx="8" fill="none" stroke="#7f848e" stroke-width="1.25"/>
+    <text x="536" y="80" font-weight="600" fill="#e6e6e6">3 · Lean model</text>
+    <text x="536" y="100" font-size="11.5" fill="#abb2bf">checker unsound, fix sound</text>
+    <text x="536" y="116" font-size="11.5" fill="#abb2bf">checker correct iff fee = 0</text>
+  </g>
+  <g>
+    <rect x="24" y="176" width="216" height="72" rx="8" fill="none" stroke="#7f848e" stroke-width="1.25"/>
+    <text x="40" y="200" font-weight="600" fill="#e6e6e6">4 · Live snapshot</text>
+    <text x="40" y="220" font-size="11.5" fill="#abb2bf">cast reads 32 markets</text>
+    <text x="40" y="236" font-size="11.5" fill="#abb2bf">CSV becomes a Lean data file</text>
+  </g>
+  <g>
+    <rect x="272" y="176" width="216" height="72" rx="8" fill="#61afef" fill-opacity="0.15" stroke="#61afef" stroke-width="2"/>
+    <text x="288" y="200" font-weight="600" fill="#e6e6e6">5 · Proofs on live data</text>
+    <text x="288" y="220" font-size="11.5" fill="#e6e6e6">27 markets one fee tx away</text>
+    <text x="288" y="236" font-size="11.5" fill="#e6e6e6">5 markets provably immune</text>
+  </g>
+</svg>
