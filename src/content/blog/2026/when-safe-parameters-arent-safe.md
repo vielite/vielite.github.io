@@ -2,6 +2,7 @@
 title: "When Safe Parameters Aren't Safe: Formally Verifying DeFi Setters"
 description: 'A Glider query, a Certora spec and a Lean 4 model show that a lending market’s liquidation-parameter checker accepts settings where liquidations grow bad debt, checked against all 32 live markets.'
 date: '2026-12-19'
+image: './when-safe-parameters-arent-safe-og.png'
 tags: ['formal-verification', 'lean4', 'certora', 'glider', 'defi', 'solidity']
 authors: ['vielite']
 ---

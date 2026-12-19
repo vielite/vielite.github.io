@@ -10,7 +10,9 @@ const { post } = Astro.props
 
 const title = post.data.title || SITE.title
 const description = post.data.description || SITE.description
-const image = new URL('/static/1200x630.png', Astro.site)
+const image = post.data.image
+  ? new URL(post.data.image.src, Astro.site)
+  : new URL('/static/1200x630.png', Astro.site)
 const author = post.data.authors ? post.data.authors.join(', ') : SITE.author
 ---
 
@@ -23,7 +25,7 @@ const author = post.data.authors ? post.data.authors.join(', ') : SITE.author
 <meta property="og:description" content={description} />
 <meta
   property="og:image"
-  content={`${SITE.href}${post?.data?.image?.src}` || image}
+  content={image.href}
 />
 <meta property="og:image:alt" content={title} />
 <meta property="og:type" content="website" />
@@ -35,8 +37,8 @@ const author = post.data.authors ? post.data.authors.join(', ') : SITE.author
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta
-  property="twitter:image"
-  content={`${SITE.href}${post?.data?.image?.src}` || image}
+  name="twitter:image"
+  content={image.href}
 />
 <meta name="twitter:image:alt" content={title} />
 <meta name="twitter:card" content="summary_large_image" />
