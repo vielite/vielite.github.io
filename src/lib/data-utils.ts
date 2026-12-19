@@ -11,7 +11,12 @@ export async function getRecentPosts(
   count: number,
 ): Promise<CollectionEntry<'blog'>[]> {
   const posts = await getAllPosts()
-  return posts.slice(0, count)
+  return posts.filter((post) => post.data.kind !== 'post').slice(0, count)
+}
+
+export async function getArticles(): Promise<CollectionEntry<'blog'>[]> {
+  const posts = await getAllPosts()
+  return posts.filter((post) => post.data.kind === 'post')
 }
 
 export async function getAdjacentPosts(currentId: string): Promise<{

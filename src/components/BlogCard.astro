@@ -7,6 +7,7 @@ import { formatDate, readingTime } from '@/lib/utils'
 import { Icon } from 'astro-icon/components'
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import ArticleCard from './ArticleCard.astro'
 import Link from './Link.astro'
 
 interface Props {
@@ -27,8 +28,13 @@ const THUMB_MOBILE = 'w-20 h-20' // 5 rem
 const THUMB_DESKTOP = 'sm:w-24 sm:h-24' // 6 rem
 const CARD_MINH = 'min-h-28 sm:min-h-32'
 const TEXT_PADDING = 'pl-28 sm:pl-32'
+const isArticle = entry.data.kind === 'post'
 ---
 
+{
+  isArticle ? (
+    <ArticleCard entry={entry} />
+  ) : (
 <div
   class={`hover:bg-secondary/50 relative rounded-xl border p-4
           transition-colors duration-300 ease-in-out
@@ -130,3 +136,5 @@ const TEXT_PADDING = 'pl-28 sm:pl-32'
     </div>
   </div>
 </div>
+  )
+}

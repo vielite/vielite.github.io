@@ -5,6 +5,7 @@ date: '2026-12-19'
 image: './when-safe-parameters-arent-safe-og.png'
 tags: ['formal-verification', 'lean4', 'certora', 'glider', 'defi', 'solidity']
 authors: ['vielite']
+kind: 'post'
 ---
 
 Lending protocols rely on small pieces of arithmetic (DeFi math) to keep markets safe: a bound on a setter, a ratio in a modifier, an inequality buried in a parameter check. Get one of these slightly wrong, and the protocol might accept configurations that quietly undermine its own safety guarantees.

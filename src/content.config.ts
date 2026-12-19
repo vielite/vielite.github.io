@@ -14,6 +14,7 @@ const blog = defineCollection({
       reportLabel: z.string().optional(),
       reportUrl: z.string().url().optional(),
       draft: z.boolean().optional(),
+      kind: z.enum(['bug', 'post']).optional(),
     }),
 })
 
