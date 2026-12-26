@@ -179,3 +179,9 @@ The live-market proofs would have made the report sharper. Instead of “governa
 3. **Use Certora to find, Lean to understand.** The prover found the counterexamples fast. Lean answered the questions it could not: when is the checker right, which markets are exposed, and by how much.
 4. **Prove things about the live chain, not just the code.** Generating Lean data from an on-chain snapshot turned an abstract bug into exact per-market thresholds, and it showed no market is exposed today.
 5. **Expect “accepted risk” for governance-gated bugs.** The proofs still pay off: they make the report precise, and they become regression checks if the code changes.
+
+## Team’s response
+
+![The team’s reply, with the sender’s name and avatar redacted: "My understanding is that it's by design or at the very least not worth a adjusting for us (would require sunsetting all our lending protocol markets and relaunching them) because so long as governance sets the parameters this is an accepted risk"](/img/blog/when-safe-parameters-arent-safe/fig7-team-response.png)
+
+_Figure 7: The team’s response, with the sender’s identity redacted_
